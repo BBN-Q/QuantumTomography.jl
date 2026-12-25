@@ -132,7 +132,7 @@ function fit(method::LSStateTomo,
              solver = SCS.Optimizer(verbose=0, max_iters=10_000, eps = 1e-8))
 
     if length(means) != length(vars) || method.outputdim != length(means)
-        error("Size of observations and/or predictons do not match.")
+        error("Size of observations and/or predictions do not match.")
     end
     dsq = method.inputdim
     d = round(Int,sqrt(dsq))

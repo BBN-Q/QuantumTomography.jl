@@ -68,7 +68,7 @@ function fit(method::FreeLSProcessTomo,
         error("The number of sample variances does not match the required number of experiments")
     end
     if any(vars.<0)
-        error("Samples variances must be positive for generalized least squares process tomography.")
+        error("Sample variances must be positive for generalized least squares process tomography.")
     end
     d = round(Int, size(method.pred,2) |> sqrt)
     # weighted least squares
@@ -101,7 +101,7 @@ end
 `LSProcessTomo(states::Vector,obs::Vector)`
 
 Least-squares process tomography algorithm where the result is
-contrained to be completely positive (CP) and trace perserving
+constrained to be completely positive (CP) and trace preserving
 (TP). It is constructed from a vector of states that are used to probe
 a process, and a vector of observables that are used to measure the
 probe states.
@@ -156,7 +156,7 @@ begin
             println(length(vars))
             println(length(means))
             println(size(method.pred))
-            error("Size of observations and predictons do not match.")
+            error("Size of observations and predictions do not match.")
         end
         d4 = size(method.pred,2)
         d2 = Int(sqrt(d4))
